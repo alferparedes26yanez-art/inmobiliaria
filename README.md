@@ -36,6 +36,7 @@ vercel.json                  Rewrite de todas las rutas a index.html
 | `…0007_oferta_especial.sql` | Tabla adicional `oferta_especial` con RLS: ofertas que el admin publica en el mapa |
 | `…0008_solicitud_contacto.sql` | Tabla adicional `solicitud_contacto` y `registrar_solicitud()`: formulario de contacto de la página pública |
 | `…0009_permisos_tablas_nuevas.sql` | Quita a `anon` los permisos que Supabase da por defecto en las tablas nuevas |
+| `…0010_avaluo_vivienda.sql` | Tablas `avaluo_vivienda`, `avaluo_bloque`, `avaluo_adicional` y `avaluo_comparable`, y `guardar_avaluo_vivienda()`: asistente de avalúos del admin |
 
 Además de las 13 tablas del modelo, `oferta_especial` guarda las promociones del panel público. Se administran en **/admin/ofertas**: cada oferta puede apuntar a una propiedad (usa su foto y un precio rebajado) o ser un anuncio general, y solo se muestra si está activa, dentro de sus fechas y con la propiedad disponible.
 

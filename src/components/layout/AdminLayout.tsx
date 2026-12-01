@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { Bell, Building2, CalendarDays, KanbanSquare, LayoutGrid, LogOut, Moon, RefreshCw, Search, Settings, Sun, Tag, Users } from 'lucide-react';
+import { Bell, Building2, Calculator, CalendarDays, KanbanSquare, LayoutGrid, LogOut, Moon, RefreshCw, Search, Settings, Sun, Tag, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { Tema } from '../../lib/tema';
 import { cn } from '../../lib/utilidades';
@@ -20,6 +20,7 @@ const NAVEGACION: ItemNav[] = [
   { a: '/admin/citas', texto: 'Citas', icono: CalendarDays },
   { a: '/admin/clientes', texto: 'Clientes', icono: Users },
   { a: '/admin/ofertas', texto: 'Ofertas especiales', icono: Tag },
+  { a: '/admin/avaluos', texto: 'Avalúos', icono: Calculator },
 ];
 
 /** Ícono de ROOMI: las dos "O" unidas sobre un cuadro naranja. */
@@ -123,7 +124,7 @@ function NavMovil() {
   return (
     <nav
       aria-label="Principal"
-      className="glass fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1.5 rounded-full p-1.5 lg:hidden"
+      className="glass fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full p-1.5 lg:hidden"
       style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
     >
       {NAVEGACION.map(({ a, texto, icono: Icono, exacto }) => (
@@ -134,7 +135,7 @@ function NavMovil() {
           aria-label={texto}
           className={({ isActive }) =>
             cn(
-              'inline-flex h-12 w-12 items-center justify-center rounded-full transition',
+              'inline-flex h-11 w-11 items-center justify-center rounded-full transition',
               isActive ? 'bg-primary-grad text-white shadow-primary' : 'bg-text/[0.05] text-muted hover:text-text',
             )
           }

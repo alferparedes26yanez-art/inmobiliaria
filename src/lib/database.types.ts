@@ -78,6 +78,277 @@ export type Database = {
           },
         ]
       }
+      avaluo_adicional: {
+        Row: {
+          cantidad: number
+          cod_adicional: number
+          cod_avaluo_vivienda: number
+          orden: number
+          rubro: string
+          unidad: string
+          valor_unitario: number
+        }
+        Insert: {
+          cantidad: number
+          cod_adicional?: number
+          cod_avaluo_vivienda: number
+          orden?: number
+          rubro: string
+          unidad: string
+          valor_unitario: number
+        }
+        Update: {
+          cantidad?: number
+          cod_adicional?: number
+          cod_avaluo_vivienda?: number
+          orden?: number
+          rubro?: string
+          unidad?: string
+          valor_unitario?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_adicional_avaluo"
+            columns: ["cod_avaluo_vivienda"]
+            isOneToOne: false
+            referencedRelation: "avaluo_vivienda"
+            referencedColumns: ["cod_avaluo_vivienda"]
+          },
+        ]
+      }
+      avaluo_bloque: {
+        Row: {
+          area_m2: number
+          cod_avaluo_vivienda: number
+          cod_bloque: number
+          costo_nuevo_m2: number
+          edad_anios: number
+          estado_conservacion: number
+          estructura: string
+          nombre: string
+          orden: number
+          valor: number
+        }
+        Insert: {
+          area_m2: number
+          cod_avaluo_vivienda: number
+          cod_bloque?: number
+          costo_nuevo_m2: number
+          edad_anios: number
+          estado_conservacion: number
+          estructura: string
+          nombre: string
+          orden?: number
+          valor?: number
+        }
+        Update: {
+          area_m2?: number
+          cod_avaluo_vivienda?: number
+          cod_bloque?: number
+          costo_nuevo_m2?: number
+          edad_anios?: number
+          estado_conservacion?: number
+          estructura?: string
+          nombre?: string
+          orden?: number
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_bloque_avaluo"
+            columns: ["cod_avaluo_vivienda"]
+            isOneToOne: false
+            referencedRelation: "avaluo_vivienda"
+            referencedColumns: ["cod_avaluo_vivienda"]
+          },
+        ]
+      }
+      avaluo_comparable: {
+        Row: {
+          area_construida_m2: number
+          area_terreno_m2: number | null
+          cod_avaluo_vivienda: number
+          cod_comparable: number
+          f_estado: number
+          f_negociacion: number
+          f_superficie: number
+          f_ubicacion: number
+          orden: number
+          precio_usd: number
+          referencia: string
+        }
+        Insert: {
+          area_construida_m2: number
+          area_terreno_m2?: number | null
+          cod_avaluo_vivienda: number
+          cod_comparable?: number
+          f_estado?: number
+          f_negociacion?: number
+          f_superficie?: number
+          f_ubicacion?: number
+          orden?: number
+          precio_usd: number
+          referencia: string
+        }
+        Update: {
+          area_construida_m2?: number
+          area_terreno_m2?: number | null
+          cod_avaluo_vivienda?: number
+          cod_comparable?: number
+          f_estado?: number
+          f_negociacion?: number
+          f_superficie?: number
+          f_ubicacion?: number
+          orden?: number
+          precio_usd?: number
+          referencia?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_comparable_avaluo"
+            columns: ["cod_avaluo_vivienda"]
+            isOneToOne: false
+            referencedRelation: "avaluo_vivienda"
+            referencedColumns: ["cod_avaluo_vivienda"]
+          },
+        ]
+      }
+      avaluo_vivienda: {
+        Row: {
+          area_terreno_m2: number | null
+          avaluo_catastral: number | null
+          canton: string
+          cod_avaluo_vivienda: number
+          cod_propiedad: number | null
+          direccion: string
+          estado: string
+          f_complementaria: string
+          f_forma: string
+          f_manzana: string
+          f_servicios: string
+          f_suelo: string
+          f_superficie: string
+          f_topografia: string
+          f_via: string
+          fecha: string
+          fecha_actualizacion: string
+          fecha_creacion: string
+          fondo_m: number | null
+          frente_m: number | null
+          notas: string | null
+          parroquia: string | null
+          pct_realizacion: number
+          peso_mercado: number
+          propietario: string | null
+          proposito: string
+          usuario: string
+          valor_adicionales: number
+          valor_base_m2: number | null
+          valor_comercial: number
+          valor_construcciones: number
+          valor_costo: number
+          valor_mercado: number | null
+          valor_realizacion: number
+          valor_terreno: number
+        }
+        Insert: {
+          area_terreno_m2?: number | null
+          avaluo_catastral?: number | null
+          canton?: string
+          cod_avaluo_vivienda?: number
+          cod_propiedad?: number | null
+          direccion: string
+          estado?: string
+          f_complementaria?: string
+          f_forma?: string
+          f_manzana?: string
+          f_servicios?: string
+          f_suelo?: string
+          f_superficie?: string
+          f_topografia?: string
+          f_via?: string
+          fecha?: string
+          fecha_actualizacion?: string
+          fecha_creacion?: string
+          fondo_m?: number | null
+          frente_m?: number | null
+          notas?: string | null
+          parroquia?: string | null
+          pct_realizacion?: number
+          peso_mercado?: number
+          propietario?: string | null
+          proposito?: string
+          usuario: string
+          valor_adicionales?: number
+          valor_base_m2?: number | null
+          valor_comercial?: number
+          valor_construcciones?: number
+          valor_costo?: number
+          valor_mercado?: number | null
+          valor_realizacion?: number
+          valor_terreno?: number
+        }
+        Update: {
+          area_terreno_m2?: number | null
+          avaluo_catastral?: number | null
+          canton?: string
+          cod_avaluo_vivienda?: number
+          cod_propiedad?: number | null
+          direccion?: string
+          estado?: string
+          f_complementaria?: string
+          f_forma?: string
+          f_manzana?: string
+          f_servicios?: string
+          f_suelo?: string
+          f_superficie?: string
+          f_topografia?: string
+          f_via?: string
+          fecha?: string
+          fecha_actualizacion?: string
+          fecha_creacion?: string
+          fondo_m?: number | null
+          frente_m?: number | null
+          notas?: string | null
+          parroquia?: string | null
+          pct_realizacion?: number
+          peso_mercado?: number
+          propietario?: string | null
+          proposito?: string
+          usuario?: string
+          valor_adicionales?: number
+          valor_base_m2?: number | null
+          valor_comercial?: number
+          valor_construcciones?: number
+          valor_costo?: number
+          valor_mercado?: number | null
+          valor_realizacion?: number
+          valor_terreno?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_avaluo_viv_propiedad"
+            columns: ["cod_propiedad"]
+            isOneToOne: false
+            referencedRelation: "propiedad"
+            referencedColumns: ["cod_propiedad"]
+          },
+          {
+            foreignKeyName: "fk_avaluo_viv_propiedad"
+            columns: ["cod_propiedad"]
+            isOneToOne: false
+            referencedRelation: "v_cita_detalle"
+            referencedColumns: ["cod_propiedad"]
+          },
+          {
+            foreignKeyName: "fk_avaluo_viv_usuario"
+            columns: ["usuario"]
+            isOneToOne: false
+            referencedRelation: "usuario_admin"
+            referencedColumns: ["usuario"]
+          },
+        ]
+      }
       cita: {
         Row: {
           cod_cita: number
@@ -723,6 +994,16 @@ export type Database = {
         }[]
       }
       es_admin: { Args: never; Returns: boolean }
+      guardar_avaluo_vivienda: {
+        Args: {
+          p_adicionales?: Json
+          p_bloques?: Json
+          p_cod: number
+          p_comparables?: Json
+          p_datos: Json
+        }
+        Returns: number
+      }
       guardar_propiedad: {
         Args: {
           p_avaluo?: Json

@@ -7,6 +7,8 @@ import { ToastProvider } from './components/ui/Toast';
 import { refrescarTodo } from './lib/datos';
 import { useTemaAdmin } from './lib/tema';
 import { useCitasNuevas } from './lib/useCitasNuevas';
+import AvaluoAsistente from './pages/admin/avaluos/AvaluoAsistente';
+import Avaluos from './pages/admin/avaluos/Avaluos';
 import Citas from './pages/admin/Citas';
 import ClienteDetalle from './pages/admin/ClienteDetalle';
 import Clientes from './pages/admin/Clientes';
@@ -96,6 +98,8 @@ export default function App() {
               <Route path="clientes" element={<Clientes />} />
               <Route path="clientes/:cedula" element={<ClienteDetalle />} />
               <Route path="ofertas" element={<Ofertas />} />
+              <Route path="avaluos" element={<Avaluos />} />
+              <Route path="avaluos/:id" element={<AvaluoAsistente key="avaluo" />} />
               <Route path="estilo" element={<GuiaEstilo />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
