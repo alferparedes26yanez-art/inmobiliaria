@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Lock, LogIn, Mail } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Lock, LogIn, Mail, Moon, Sun } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
 import { RoomiLogo } from '../../components/RoomiLogo';
-import { Button } from '../../components/ui/basicos';
+import { Button, IconButton } from '../../components/ui/basicos';
+import { useTemaAdmin } from '../../lib/tema';
 import { supabaseConfigurado } from '../../lib/supabase';
 
 export default function Login() {
   const { estado, entrar } = useAuth();
+  const { tema, alternar } = useTemaAdmin();
   const [correo, setCorreo] = useState('');
   const [clave, setClave] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -32,6 +34,10 @@ export default function Login() {
       {/* Resplandor naranja de fondo */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/25 blur-[140px]" />
       <div className="pointer-events-none absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-primary-to/20 blur-[120px]" />
+
+      <div className="absolute right-5 top-5 z-10">
+        <IconButton icono={tema === 'oscuro' ? Sun : Moon} etiqueta={tema === 'oscuro' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'} onClick={alternar} />
+      </div>
 
       <form onSubmit={alEnviar} className="glass relative w-full max-w-[420px] animate-fade-up rounded-[28px] p-7 sm:p-9" noValidate>
         <RoomiLogo className="text-[34px]" />
@@ -90,7 +96,7 @@ export default function Login() {
 
         <Link to="/" className="mt-5 flex items-center justify-center gap-1.5 text-[13px] text-muted transition hover:text-text">
           <ArrowLeft className="h-3.5 w-3.5" />
-          Volver al mapa de propiedades
+          Volver a la página de ROOMI
         </Link>
       </form>
     </div>

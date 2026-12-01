@@ -144,7 +144,7 @@ export function GestorFotos({ codPropiedad }: { codPropiedad: number }) {
         onDrop={alSoltar}
         className={cn(
           'flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed px-6 py-8 text-center transition',
-          encima ? 'border-primary bg-primary/10' : 'border-white/10 bg-surface-2/50 hover:border-white/20 hover:bg-surface-2',
+          encima ? 'border-primary bg-primary/10' : 'border-text/15 bg-surface-2/50 hover:border-text/25 hover:bg-surface-2',
         )}
       >
         <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-primary">

@@ -168,7 +168,7 @@ const tonos: Record<Tono, string> = {
   naranja: 'bg-primary/15 text-primary',
   verde: 'bg-success/15 text-success',
   rojo: 'bg-danger/15 text-danger',
-  neutro: 'bg-white/[0.07] text-muted',
+  neutro: 'bg-text/[0.07] text-muted',
 };
 
 export function Pildora({ tono = 'neutro', children, className }: { tono?: Tono; children: ReactNode; className?: string }) {
@@ -247,7 +247,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full font-medium text-text ring-1 ring-white/10',
+        'inline-flex shrink-0 items-center justify-center rounded-full font-medium text-white ring-1 ring-white/10',
         fondosAvatar[semilla % fondosAvatar.length],
         medidas,
         className,
@@ -349,7 +349,7 @@ export function TarjetaKpi({
     <div className="card flex flex-col justify-between gap-5 p-5">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-2 text-primary ring-1 ring-white/5">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-2 text-primary ring-1 ring-text/5">
             <Icono className="h-[18px] w-[18px]" />
           </span>
           <span className="text-[13px] text-muted">{etiqueta}</span>
@@ -385,7 +385,7 @@ export function EstadoVacio({
 }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-      <span className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface-2 text-muted ring-1 ring-white/5">
+      <span className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface-2 text-muted ring-1 ring-text/5">
         <Icono className="h-6 w-6" />
       </span>
       <p className="text-[15px] font-medium text-text">{titulo}</p>

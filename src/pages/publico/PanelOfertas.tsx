@@ -3,19 +3,13 @@ import { cn, fechaCorta, usd } from '../../lib/utilidades';
 import { fotosOrdenadas } from './datos';
 import type { OfertaPublica, PropiedadPublica } from './datos';
 
-interface Props {
-  ofertas: OfertaPublica[];
-  propiedades: PropiedadPublica[];
-  onVer: (p: PropiedadPublica) => void;
-}
-
 function ahorro(oferta: OfertaPublica, p: PropiedadPublica | undefined): number | null {
   if (!p || oferta.precio_oferta_usd == null || oferta.precio_oferta_usd >= p.precio_usd) return null;
   return Math.round((1 - oferta.precio_oferta_usd / p.precio_usd) * 100);
 }
 
 /** Tarjeta de oferta. `compacta` es la versión horizontal del carrusel móvil. */
-function TarjetaOferta({ oferta, propiedad, onVer, compacta }: { oferta: OfertaPublica; propiedad?: PropiedadPublica; onVer: Props['onVer']; compacta?: boolean }) {
+export function TarjetaOferta({ oferta, propiedad, onVer, compacta }: { oferta: OfertaPublica; propiedad?: PropiedadPublica; onVer: (p: PropiedadPublica) => void; compacta?: boolean }) {
   const foto = propiedad ? fotosOrdenadas(propiedad)[0] : undefined;
   const pct = ahorro(oferta, propiedad);
   const Contenedor = propiedad ? 'button' : 'div';
@@ -24,8 +18,8 @@ function TarjetaOferta({ oferta, propiedad, onVer, compacta }: { oferta: OfertaP
     <Contenedor
       {...(propiedad ? { type: 'button' as const, onClick: () => onVer(propiedad) } : {})}
       className={cn(
-        'group relative flex w-full overflow-hidden rounded-3xl border border-white/10 bg-surface-grad text-left transition',
-        propiedad && 'hover:border-primary/50',
+        'group relative flex w-full overflow-hidden rounded-[28px] bg-surface text-left shadow-card ring-1 ring-border transition',
+        propiedad && 'hover:-translate-y-1 hover:ring-primary/40',
         compacta ? 'h-[132px] items-stretch' : 'flex-col',
       )}
     >
@@ -80,42 +74,5 @@ function TarjetaOferta({ oferta, propiedad, onVer, compacta }: { oferta: OfertaP
         )}
       </div>
     </Contenedor>
-  );
-}
-
-/** Panel lateral de ofertas (escritorio). */
-export function PanelOfertas({ ofertas, propiedades, onVer }: Props) {
-  const porCodigo = new Map(propiedades.map((p) => [p.cod_propiedad, p]));
-  return (
-    <aside className="glass relative z-10 hidden w-[380px] shrink-0 flex-col rounded-[28px] lg:flex">
-      <div className="px-5 pb-3 pt-5">
-        <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-primary">
-          <Tag className="h-3.5 w-3.5" /> Ofertas especiales
-        </p>
-        <h2 className="mt-1.5 text-xl font-light leading-snug text-text">Aprovecha antes de que se vayan</h2>
-      </div>
-      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 pb-3">
-        {ofertas.map((o) => (
-          <TarjetaOferta key={o.cod_oferta} oferta={o} propiedad={o.cod_propiedad == null ? undefined : porCodigo.get(o.cod_propiedad)} onVer={onVer} />
-        ))}
-      </div>
-    </aside>
-  );
-}
-
-/** Carrusel horizontal de ofertas (móvil), encima de la navegación inferior. */
-export function CarruselOfertas({ ofertas, propiedades, onVer, oculto }: Props & { oculto?: boolean }) {
-  const porCodigo = new Map(propiedades.map((p) => [p.cod_propiedad, p]));
-  // Se oculta sin quitarlo del flujo para que el recuadro del mapa no cambie de tamaño.
-  return (
-    <div className={cn('relative z-10 -mx-3 shrink-0 lg:hidden', oculto && 'invisible')} aria-hidden={oculto || undefined}>
-      <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 [scrollbar-width:none]">
-        {ofertas.map((o) => (
-          <div key={o.cod_oferta} className={cn('shrink-0 snap-center', ofertas.length === 1 ? 'w-full' : 'w-[85%]')}>
-            <TarjetaOferta oferta={o} propiedad={o.cod_propiedad == null ? undefined : porCodigo.get(o.cod_propiedad)} onVer={onVer} compacta />
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }

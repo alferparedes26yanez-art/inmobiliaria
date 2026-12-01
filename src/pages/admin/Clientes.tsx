@@ -6,6 +6,7 @@ import { Avatar, Button, Card, EstadoVacio, PildoraEstado, Segmentado, Skeleton 
 import { exigir, useConsulta } from '../../lib/datos';
 import { supabase } from '../../lib/supabase';
 import { haceCuanto, numero } from '../../lib/utilidades';
+import { SolicitudesContacto } from './SolicitudesContacto';
 
 export default function Clientes() {
   const navegar = useNavigate();
@@ -27,6 +28,8 @@ export default function Clientes() {
   return (
     <>
       <EncabezadoPagina titulo="Clientes" descripcion={clientes.datos ? `${numero(todos.length)} clientes en la cartera` : 'Cartera de clientes registrados'} />
+
+      <SolicitudesContacto />
 
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <label className="relative min-w-[240px] max-w-md flex-1">

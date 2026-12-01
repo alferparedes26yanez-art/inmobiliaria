@@ -5,6 +5,7 @@ import { AdminLayout } from './components/layout/AdminLayout';
 import { Button, Card, EstadoVacio, Skeleton } from './components/ui/basicos';
 import { ToastProvider } from './components/ui/Toast';
 import { refrescarTodo } from './lib/datos';
+import { useTemaAdmin } from './lib/tema';
 import { useCitasNuevas } from './lib/useCitasNuevas';
 import Citas from './pages/admin/Citas';
 import ClienteDetalle from './pages/admin/ClienteDetalle';
@@ -15,7 +16,8 @@ import GuiaEstilo from './pages/admin/GuiaEstilo';
 import PropiedadForm from './pages/admin/PropiedadForm';
 import Ofertas from './pages/admin/Ofertas';
 import Propiedades from './pages/admin/Propiedades';
-import Mapa from './pages/publico/Mapa';
+import DetallePropiedad from './pages/publico/DetallePropiedad';
+import Inicio from './pages/publico/Inicio';
 import Login from './pages/admin/Login';
 
 /** Protege /admin/*: exige sesión y que el usuario exista en usuario_admin. */
@@ -23,6 +25,7 @@ function RutaAdmin() {
   const { estado, admin, correoSesion, salir } = useAuth();
   const navegar = useNavigate();
   const { hayNuevas, marcarVistas } = useCitasNuevas(estado === 'admin');
+  const { tema, alternar } = useTemaAdmin();
 
   if (estado === 'cargando') {
     return (
@@ -63,6 +66,8 @@ function RutaAdmin() {
       admin={admin}
       onSalir={salir}
       onRefrescar={refrescarTodo}
+      tema={tema}
+      onCambiarTema={alternar}
       hayNotificaciones={hayNuevas}
       onNotificaciones={() => {
         marcarVistas();
@@ -78,7 +83,8 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Mapa />} />
+            <Route path="/" element={<Inicio />} />
+            <Route path="/propiedad/:id" element={<DetallePropiedad />} />
             <Route path="/admin/login" element={<Login />} />
             <Route path="/admin" element={<RutaAdmin />}>
               <Route index element={<Dashboard />} />

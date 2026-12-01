@@ -13,6 +13,17 @@
     />
     <meta name="description" content="ROOMI: encuentra tu próximo hogar. Casas, terrenos, departamentos y suites en Tungurahua." />
     <title>ROOMI · Encuentra tu próximo hogar</title>
+    <script>
+      // Aplica el tema antes de pintar para evitar un parpadeo de colores:
+      // sitio público siempre claro; panel admin según la preferencia guardada.
+      (function () {
+        var claro = true;
+        if (location.pathname.indexOf('/admin') === 0) {
+          try { claro = localStorage.getItem('roomi-tema-admin') === 'claro'; } catch (e) { claro = false; }
+        }
+        if (claro) document.documentElement.classList.add('tema-claro');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

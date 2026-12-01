@@ -3,8 +3,54 @@
 @tailwind utilities;
 
 @layer base {
+  /* Tema oscuro (panel admin): valores RGB que usan los tokens de tailwind.config.js */
+  :root {
+    --c-bg: 14 10 8;
+    --c-surface: 30 21 17;
+    --c-surface-to: 20 14 11;
+    --c-surface-2: 42 29 22;
+    --c-surface-3: 56 39 29;
+    --c-text: 245 238 232;
+    --c-muted: 163 148 138;
+    --c-success: 94 230 168;
+    --c-danger: 248 113 113;
+    --c-border: rgba(255, 255, 255, 0.06);
+    --sombra-card: 0 18px 40px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    --glass-bg: rgba(24, 17, 13, 0.72);
+    --glass-borde: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Tema claro (sitio público): blanco, blanco hueso y naranja */
+  .tema-claro {
+    --c-bg: 247 242 236;
+    --c-surface: 255 255 255;
+    --c-surface-to: 253 251 248;
+    --c-surface-2: 243 236 228;
+    --c-surface-3: 235 225 214;
+    --c-text: 36 17 11;
+    --c-muted: 122 104 94;
+    --c-success: 22 150 98;
+    --c-danger: 214 48 48;
+    --c-border: rgba(36, 17, 11, 0.08);
+    --sombra-card: 0 18px 44px -24px rgba(58, 29, 18, 0.28), 0 2px 6px -2px rgba(58, 29, 18, 0.06);
+    --glass-bg: rgba(255, 255, 255, 0.82);
+    --glass-borde: rgba(36, 17, 11, 0.08);
+    color-scheme: light;
+  }
+
   html {
     color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  html.tema-claro body {
+    background-image: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
@@ -39,7 +85,13 @@
 
   /* Vidrio: para elementos flotantes sobre mapa o fondo */
   .glass {
-    @apply border border-white/10 bg-[rgba(24,17,13,0.72)] shadow-float backdrop-blur-2xl;
+    @apply border shadow-float backdrop-blur-2xl;
+    background-color: var(--glass-bg);
+    border-color: var(--glass-borde);
+  }
+
+  .tema-claro .glass {
+    box-shadow: 0 20px 50px -24px rgba(58, 29, 18, 0.35);
   }
 
   /* Campo en píldora */
@@ -216,6 +268,11 @@
   filter: invert(1) hue-rotate(180deg) grayscale(0.55) sepia(0.35) brightness(0.72) contrast(1.05);
 }
 
+/* En modo claro el mapa se muestra con sus colores normales */
+.tema-claro .tiles-oscuros {
+  filter: none;
+}
+
 .leaflet-control-attribution {
   background: rgba(14, 10, 8, 0.7) !important;
   color: #a3948a !important;
@@ -241,4 +298,27 @@
 
 .leaflet-bar a:hover {
   background: #2a1d16 !important;
+}
+
+.tema-claro .leaflet-bar {
+  border-color: rgba(36, 17, 11, 0.1) !important;
+}
+
+.tema-claro .leaflet-bar a {
+  background: #fff !important;
+  color: #24110b !important;
+  border-bottom-color: rgba(36, 17, 11, 0.08) !important;
+}
+
+.tema-claro .leaflet-bar a:hover {
+  background: #f3ece4 !important;
+}
+
+.tema-claro .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: #7a685e !important;
+}
+
+.tema-claro .leaflet-control-attribution a {
+  color: #24110b !important;
 }

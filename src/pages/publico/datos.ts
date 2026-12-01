@@ -17,6 +17,20 @@ export async function cargarPropiedadesPublicas() {
 }
 export type PropiedadPublica = Awaited<ReturnType<typeof cargarPropiedadesPublicas>>[number];
 
+/** Una propiedad disponible por su código (null si no existe o ya no está disponible). */
+export async function cargarPropiedadPublica(cod: number): Promise<PropiedadPublica | null> {
+  return exigir(
+    await supabase
+      .from('propiedad')
+      .select(
+        '*, tipo_propiedad(nombre), sector(nombre, ciudad), foto(cod_foto, url, es_principal, orden), propiedad_servicio(estado_servicio, servicio_basico(nombre)), avaluo(nivel_acabados, fecha_avaluo)',
+      )
+      .eq('cod_propiedad', cod)
+      .eq('estado', 'disponible')
+      .maybeSingle(),
+  );
+}
+
 /** Ofertas vigentes (el RLS ya filtra activas, en fecha y con propiedad disponible). */
 export async function cargarOfertasPublicas() {
   return exigir(
@@ -71,3 +85,20 @@ export const esquemaReserva = z.object({
   hora: z.string().regex(/^\d{2}:00$/, 'Elige un horario disponible.'),
 });
 export type DatosReserva = z.infer<typeof esquemaReserva>;
+
+export const INTERESES = ['Cualquiera', 'Casa', 'Departamento', 'Suite', 'Terreno'] as const;
+
+/** Formulario de contacto: mismos dominios que registrar_solicitud() en la base. */
+export const esquemaContacto = z.object({
+  nombre: z.string().trim().min(3, 'Escribe tu nombre (mínimo 3 letras).').max(120, 'El nombre es demasiado largo.'),
+  telefono: z.string().trim().regex(/^09[0-9]{8}$/, 'El teléfono debe tener 10 dígitos y empezar con 09.'),
+  correo: z
+    .string()
+    .trim()
+    .max(120, 'El correo es demasiado largo.')
+    .refine((v) => v === '' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), 'Escribe un correo electrónico válido.'),
+  interes: z.enum(INTERESES),
+  mensaje: z.string().trim().max(600, 'El mensaje es demasiado largo (máximo 600 caracteres).'),
+  acepta: z.literal(true, { message: 'Necesitamos tu autorización para contactarte.' }),
+});
+export type DatosContacto = z.input<typeof esquemaContacto>;

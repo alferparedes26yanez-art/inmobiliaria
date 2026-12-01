@@ -149,7 +149,7 @@ export default function Embudo() {
                       <Skeleton className="h-[118px]" />
                     </>
                   ) : tarjetas.length === 0 ? (
-                    <p className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-white/10 px-4 py-8 text-center text-xs text-muted">
+                    <p className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-text/15 px-4 py-8 text-center text-xs text-muted">
                       Suelta una tarjeta aquí
                     </p>
                   ) : (

@@ -49,7 +49,7 @@ export function MapaSelector({
   const posicion: [number, number] | null = latitud != null && longitud != null ? [latitud, longitud] : null;
   return (
     <div className="h-72 overflow-hidden rounded-3xl border border-border">
-      <MapContainer center={posicion ?? CENTRO_ECUADOR} zoom={posicion ? 15 : 7} className="h-full w-full" style={{ background: '#0E0A08' }}>
+      <MapContainer center={posicion ?? CENTRO_ECUADOR} zoom={posicion ? 15 : 7} className="h-full w-full bg-bg">
         <TileLayer url={TILES_OSCUROS} attribution={ATRIBUCION} className={CLASE_TILES} maxZoom={19} />
         <Clics onElegir={(lat, lng) => onCambio(Number(lat.toFixed(6)), Number(lng.toFixed(6)))} />
         <Recentrar posicion={posicion} />

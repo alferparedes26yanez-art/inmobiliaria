@@ -15,7 +15,7 @@ export function MarcaOO({ className, grosor = 4.8 }: { className?: string; groso
  */
 export function RoomiLogo({ className, sonrisa = true, tm = true }: { className?: string; sonrisa?: boolean; tm?: boolean }) {
   return (
-    <span role="img" aria-label="ROOMI" className={cn('inline-flex select-none items-start font-medium leading-none text-[#F2E8E1]', sonrisa && 'pb-[0.34em]', className)}>
+    <span role="img" aria-label="ROOMI" className={cn('inline-flex select-none items-start font-medium leading-none text-text', sonrisa && 'pb-[0.34em]', className)}>
       <span aria-hidden="true" className="flex items-center tracking-[0.02em]">
         <span>R</span>
         <span className="relative mx-[0.03em] inline-flex">

@@ -139,7 +139,7 @@ export default function Propiedades() {
           {filtradas.map((p) => {
             const foto = fotoPrincipal(p);
             return (
-              <article key={p.cod_propiedad} className="card group flex flex-col overflow-hidden transition hover:border-white/15">
+              <article key={p.cod_propiedad} className="card group flex flex-col overflow-hidden transition hover:border-text/15">
                 <button type="button" onClick={() => navegar(`/admin/propiedades/${p.cod_propiedad}`)} className="relative block aspect-[16/10] w-full overflow-hidden bg-surface-2">
                   {foto ? (
                     <img src={foto} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />

@@ -537,6 +537,39 @@ export type Database = {
         }
         Relationships: []
       }
+      solicitud_contacto: {
+        Row: {
+          atendida: boolean
+          cod_solicitud: number
+          correo: string | null
+          fecha_creacion: string
+          interes: string
+          mensaje: string | null
+          nombre: string
+          telefono: string
+        }
+        Insert: {
+          atendida?: boolean
+          cod_solicitud?: number
+          correo?: string | null
+          fecha_creacion?: string
+          interes?: string
+          mensaje?: string | null
+          nombre: string
+          telefono: string
+        }
+        Update: {
+          atendida?: boolean
+          cod_solicitud?: number
+          correo?: string | null
+          fecha_creacion?: string
+          interes?: string
+          mensaje?: string | null
+          nombre?: string
+          telefono?: string
+        }
+        Relationships: []
+      }
       tipo_propiedad: {
         Row: {
           cod_tipo: number
@@ -708,6 +741,16 @@ export type Database = {
         Returns: undefined
       }
       programar_recordatorios: { Args: never; Returns: number }
+      registrar_solicitud: {
+        Args: {
+          p_correo: string
+          p_interes: string
+          p_mensaje: string
+          p_nombre: string
+          p_telefono: string
+        }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
